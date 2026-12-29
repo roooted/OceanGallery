@@ -1,0 +1,133 @@
+<!doctype html>
+<!-- Ocean Gallery: semantic page structure; behavior and appearance live in separate files. -->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Интерактивная галерея океана: исследуйте глубины, ищите морских обитателей и добавляйте наблюдения.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ocean Gallery — Погружение">
+  <meta property="og:description" content="Авторская интерактивная галерея морских глубин.">
+  <meta property="og:image" content="assets/images/dolphin.webp">
+  <meta name="theme-color" content="#071522">
+  <title>Ocean Gallery — Погружение</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.min.css">
+  <script src="js/script.min.js" defer></script>
+</head>
+<body class="theme-dark">
+  <a class="skip-link" href="#main">К содержимому</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Главная навигация">
+      <a class="brand" href="#top">OCEAN <span>/ ГАЛЕРЕЯ</span></a>
+      <ul class="nav__links">
+        <li><a href="#gallery">Обитатели</a></li>
+        <li><a href="#depths">Глубины</a></li>
+        <li><a href="#journal">Журнал</a></li>
+        <li><a href="#expedition">Экспедиция</a></li>
+      </ul>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Включить светлую тему">☀ <span>Светлая тема</span></button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">Интерактивная экспедиция</p>
+          <h1 id="hero-title">Погрузитесь<br>в живой океан</h1>
+          <p class="hero__lead">Исследуйте морских обитателей по глубинам, добавляйте находки в галерею и сохраняйте наблюдения.</p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#gallery">Исследовать галерею <span aria-hidden="true">→</span></a>
+            <a class="button button--secondary" href="#expedition">+ Добавить находку</a>
+          </div>
+          <p class="hero__stat">0–3000 м <span aria-hidden="true">•</span> <span id="creature-count">8</span> обитателей</p>
+        </div>
+        <div class="hero__scene" aria-hidden="true">
+          <span class="bubble bubble--one"></span><span class="bubble bubble--two"></span><span class="bubble bubble--three"></span>
+          <span class="fish fish--one"></span><span class="fish fish--two"></span><span class="fish fish--three"></span>
+          <span class="hero__depth">↓ 1200 м</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <p class="eyebrow">01 / Живая коллекция</p>
+        <div class="section-heading">
+          <div><h2 id="gallery-title">Обитатели глубин</h2><p>Поиск, фильтрация и управление собственной коллекцией.</p></div>
+          <a class="text-link" href="#expedition">Добавить наблюдение <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="gallery-controls" role="group" aria-label="Поиск и фильтрация">
+          <label class="sr-only" for="gallery-search">Поиск по названию</label>
+          <input id="gallery-search" type="search" placeholder="Поиск по названию">
+          <div class="filter-group" aria-label="Фильтр по зоне">
+            <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Все</button>
+            <button type="button" class="filter" data-filter="surface" aria-pressed="false">Поверхность</button>
+            <button type="button" class="filter" data-filter="reef" aria-pressed="false">Риф</button>
+            <button type="button" class="filter" data-filter="deep" aria-pressed="false">Глубина</button>
+          </div>
+        </div>
+        <div class="gallery-grid" id="gallery-grid" aria-live="polite"></div>
+        <p class="empty-state" id="empty-state" hidden>Ничего не найдено. Измените запрос или фильтр.</p>
+      </div>
+    </section>
+
+    <section class="section depths-section" id="depths" aria-labelledby="depths-title">
+      <div class="container depths-layout">
+        <div><p class="eyebrow">02 / Слои океана</p><h2 id="depths-title">Чем глубже,<br>тем загадочнее</h2><p>От освещённой поверхности до сумеречной зоны. Фильтры галереи помогут исследовать каждую среду.</p></div>
+        <ol class="depth-list">
+          <li><strong>0–200 м</strong><span>Солнечная зона</span><small>Свет, движение и коралловые рифы</small></li>
+          <li><strong>200–1000 м</strong><span>Сумеречная зона</span><small>Рассеянный свет и холодные течения</small></li>
+          <li><strong>1000–3000 м</strong><span>Глубинная зона</span><small>Тишина, давление и биолюминесценция</small></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section journal-section" id="journal" aria-labelledby="journal-title">
+      <div class="container">
+        <p class="eyebrow">03 / Журнал наблюдений</p>
+        <h2 id="journal-title">Карта глубин</h2>
+        <p class="section-lead">Выберите строку или измените состояние наблюдения. На узком экране таблица прокручивается по горизонтали.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Таблица морских обитателей, прокручивается горизонтально">
+          <table>
+            <thead>
+              <tr><th scope="col" rowspan="2">Обитатель</th><th scope="colgroup" colspan="2">Среда</th><th scope="col" rowspan="2">Размер</th><th scope="col" rowspan="2">Статус</th><th scope="col" rowspan="2">Действие</th></tr>
+              <tr><th scope="col">Зона</th><th scope="col">Глубина</th></tr>
+            </thead>
+            <tbody id="journal-body"></tbody>
+          </table>
+        </div>
+        <p class="journal-feedback" id="journal-feedback" role="status">Нажмите на строку, чтобы выделить наблюдение.</p>
+      </div>
+    </section>
+
+    <section class="section expedition-section" id="expedition" aria-labelledby="expedition-title">
+      <div class="container">
+        <p class="eyebrow">04 / Ваша экспедиция</p>
+        <h2 id="expedition-title">Добавьте наблюдение</h2>
+        <p class="section-lead">Новая находка появится в галерее и журнале. Данные в этом браузере сохраняются локально.</p>
+        <form id="observation-form" class="observation-form" novalidate>
+          <div class="field"><label for="creature-name">Название обитателя *</label><input id="creature-name" name="name" type="text" minlength="2" maxlength="40" placeholder="Например, морской конёк" required></div>
+          <div class="field"><label for="creature-email">Электронная почта *</label><input id="creature-email" name="email" type="email" placeholder="name@example.com" required></div>
+          <div class="field"><label for="creature-depth">Глубина, м *</label><input id="creature-depth" name="depth" type="number" min="0" max="3000" placeholder="От 0 до 3000" required></div>
+          <div class="field"><label for="creature-zone">Зона *</label><select id="creature-zone" name="zone" required><option value="">Выберите зону</option><option value="surface">Поверхность</option><option value="reef">Риф</option><option value="deep">Глубина</option></select></div>
+          <div class="field field--wide"><label for="creature-description">Описание *</label><textarea id="creature-description" name="description" rows="3" minlength="10" maxlength="160" placeholder="Что вы заметили?" required></textarea></div>
+          <fieldset class="field field--wide choice-group"><legend>Размер обитателя *</legend><label><input type="radio" name="size" value="Малый" checked> Малый</label><label><input type="radio" name="size" value="Средний"> Средний</label><label><input type="radio" name="size" value="Крупный"> Крупный</label></fieldset>
+          <label class="consent"><input id="creature-consent" type="checkbox" name="consent" checked required> Подтверждаю, что описание составлено мной *</label>
+          <p id="form-message" class="form-message" role="status" aria-live="polite">Заполните обязательные поля, чтобы добавить находку.</p>
+          <button id="submit-observation" class="button button--primary form-submit" type="submit" disabled>Добавить в галерею</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><span>OCEAN GALLERY</span><span>Авторский учебный проект • 2026</span><a href="#top">Наверх ↑</a></div></footer>
+
+  <dialog id="creature-dialog" class="creature-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" id="dialog-close" type="button" aria-label="Закрыть окно">×</button>
+    <img id="dialog-image" src="assets/images/dolphin.webp" alt="Морской обитатель" width="640" height="420">
+    <div class="dialog-content"><p class="eyebrow" id="dialog-zone"></p><h2 id="dialog-title"></h2><p id="dialog-description"></p><p id="dialog-depth"></p><div class="dialog-nav"><button type="button" id="dialog-prev">← Назад</button><button type="button" id="dialog-next">Далее →</button></div></div>
+  </dialog>
+</body>
+</html>

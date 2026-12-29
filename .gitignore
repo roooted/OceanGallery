@@ -1,0 +1,7 @@
+# Ignore local tooling files; keep the static site and reports in Git.
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
+playwright-report/
+test-results/
