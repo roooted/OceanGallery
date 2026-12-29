@@ -23,9 +23,9 @@ OceanGallery/
 ├── js/
 │   ├── script.js
 │   └── script.min.js
-├── assets/images/
-│   ├── favicon.svg
-│   └── *.webp
+├── assets/
+│   ├── images/ (favicon.svg, *.webp)
+│   └── screenshots/ (*.png)
 ├── README.md
 ├── .gitignore
 ├── PASSPORT.DOCX
