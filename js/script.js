@@ -1,4 +1,4 @@
-/* Ocean Gallery interactions: cards, filters, journal, modal, form, theme, local storage. */
+/* Ocean Gallery: depth-sorted cards, expandable journal, modal, form, theme and smooth navigation. */
 (() => {
   "use strict";
   const $ = (selector) => document.querySelector(selector);
@@ -7,17 +7,17 @@
   const initial = [
     {id:"dolphin",name:"Дельфин",zone:"surface",depth:200,size:"Крупный",description:"Умный обитатель верхних слоёв океана.",image:"assets/images/dolphin.webp",active:true},
     {id:"turtle",name:"Морская черепаха",zone:"reef",depth:80,size:"Крупный",description:"Путешественница тёплых вод и коралловых рифов.",image:"assets/images/turtle.webp",active:true},
-    {id:"manta",name:"Скат манта",zone:"surface",depth:1000,size:"Крупный",description:"Плавно скользит в толще открытого океана.",image:"assets/images/manta.webp",active:true},
-    {id:"jellyfish",name:"Медуза",zone:"deep",depth:500,size:"Малый",description:"Полупрозрачная странница сумеречных вод.",image:"assets/images/jellyfish.webp",active:true},
-    {id:"octopus",name:"Осьминог",zone:"reef",depth:200,size:"Средний",description:"Мастер маскировки среди подводных укрытий.",image:"assets/images/octopus.webp",active:true},
-    {id:"seahorse",name:"Морской конёк",zone:"reef",depth:30,size:"Малый",description:"Крошечный обитатель зарослей морской травы.",image:"assets/images/seahorse.webp",active:true},
-    {id:"whale",name:"Кит",zone:"surface",depth:900,size:"Крупный",description:"Величественный исследователь океанских просторов.",image:"assets/images/whale.webp",active:true},
-    {id:"anglerfish",name:"Удильщик",zone:"deep",depth:3000,size:"Средний",description:"Светящийся охотник глубинной зоны.",image:"assets/images/anglerfish.webp",active:true}
+    {id:"manta",name:"Скат манта",zone:"surface",depth:300,size:"Крупный",description:"Плавно скользит в толще открытого океана.",image:"assets/images/manta.webp",active:true},
+    {id:"jellyfish",name:"Медуза",zone:"deep",depth:1200,size:"Малый",description:"Полупрозрачная странница сумеречных вод.",image:"assets/images/jellyfish.webp",active:true},
+    {id:"octopus",name:"Осьминог",zone:"reef",depth:150,size:"Средний",description:"Мастер маскировки среди подводных укрытий.",image:"assets/images/octopus.webp",active:true},
+    {id:"seahorse",name:"Морской конёк",zone:"reef",depth:15,size:"Малый",description:"Крошечный обитатель зарослей морской травы.",image:"assets/images/seahorse.webp",active:true},
+    {id:"whale",name:"Кит",zone:"surface",depth:700,size:"Крупный",description:"Величественный исследователь океанских просторов.",image:"assets/images/whale.webp",active:true},
+    {id:"anglerfish",name:"Удильщик",zone:"deep",depth:2200,size:"Средний",description:"Светящийся охотник глубинной зоны.",image:"assets/images/anglerfish.webp",active:true}
   ];
-  const grid = $("#gallery-grid"), tbody = $("#journal-body"), search = $("#gallery-search");
+  const grid = $("#gallery-grid"), tbody = $("#journal-body");
   const form = $("#observation-form"), submit = $("#submit-observation"), message = $("#form-message");
   const dialog = $("#creature-dialog");
-  let records = initial.slice(), filter = "all", selectedId = null, dialogId = null;
+  let records = initial.slice(), selectedId = null, dialogId = null;
   try {
     const saved = JSON.parse(localStorage.getItem("ocean-gallery-records") || "[]");
     if (Array.isArray(saved)) records = records.concat(saved.filter((item) => item && typeof item.name === "string" && zoneNames[item.zone]).slice(0, 40));
@@ -33,13 +33,14 @@
     return node;
   }
   function visibleRecords() {
-    const term = search.value.trim().toLocaleLowerCase("ru");
-    return records.filter((item) => item.active && (filter === "all" || item.zone === filter) && item.name.toLocaleLowerCase("ru").includes(term));
+    return records.filter((item) => item.active).sort((a, b) => a.depth - b.depth || a.name.localeCompare(b.name, "ru"));
   }
   function renderGallery() {
     grid.replaceChildren();
-    visibleRecords().forEach((item) => {
-      const card = el("article", "creature-card");
+    const visible = visibleRecords();
+    visible.forEach((item, index) => {
+      const level = Math.min(7, Math.floor(index * 8 / visible.length));
+      const card = el("article", "creature-card creature-card--depth-" + level);
       card.dataset.id = item.id;
       const open = el("button", "creature-card__open");
       open.type = "button";
@@ -47,7 +48,7 @@
       const img = el("img", "creature-card__image");
       img.src = item.image; img.alt = "Иллюстрация: " + item.name; img.width = 640; img.height = 390; img.loading = "lazy";
       const body = el("span", "creature-card__body");
-      body.append(el("span", "creature-card__tag", zoneNames[item.zone]), el("span", "creature-card__title", item.name), el("span", "creature-card__summary", item.description));
+      body.append(el("span", "creature-card__tag", zoneNames[item.zone] + " · " + item.depth + " м"), el("span", "creature-card__title", item.name), el("span", "creature-card__summary", item.description));
       open.append(img, body);
       card.append(open);
       if (!initial.some((base) => base.id === item.id)) {
@@ -62,33 +63,21 @@
   }
   function renderTable() {
     tbody.replaceChildren();
-    records.forEach((item) => {
+    records.slice().sort((a, b) => a.depth - b.depth).forEach((item) => {
       const row = el("tr", item.id === selectedId ? "is-selected" : "");
       row.dataset.id = item.id;
-      const values = [item.name, zoneNames[item.zone], "0–" + item.depth + " м", item.size];
+      const values = [item.name, zoneNames[item.zone], item.depth + " м", item.size];
       values.forEach((value) => row.append(el("td", "", value)));
       const statusCell = el("td");
-      statusCell.append(el("span", item.active ? "status" : "status status--off", item.active ? "Активно" : "Скрыто"));
-      const actionCell = el("td");
-      const action = el("button", "row-action", item.active ? "Скрыть" : "Показать");
-      action.type = "button"; action.setAttribute("aria-label", (item.active ? "Скрыть " : "Показать ") + item.name);
-      actionCell.append(action);
-      row.append(statusCell, actionCell); tbody.append(row);
+      const status = el("button", item.active ? "status" : "status status--off", item.active ? "Активно" : "Скрыто");
+      status.type = "button";
+      status.setAttribute("aria-label", (item.active ? "Скрыть " : "Показать ") + item.name);
+      statusCell.append(status);
+      row.append(statusCell); tbody.append(row);
     });
+    $("#journal-total").textContent = "Всего наблюдений: " + records.length;
   }
   function refresh() { renderGallery(); renderTable(); }
-  $(".filter-group").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-filter]");
-    if (!button) return;
-    filter = button.dataset.filter;
-    document.querySelectorAll("[data-filter]").forEach((item) => {
-      const current = item === button;
-      item.classList.toggle("is-active", current);
-      item.setAttribute("aria-pressed", String(current));
-    });
-    renderGallery();
-  });
-  search.addEventListener("input", renderGallery);
   grid.addEventListener("click", (event) => {
     const card = event.target.closest(".creature-card");
     if (!card) return;
@@ -108,7 +97,7 @@
     if (!row) return;
     const item = records.find((entry) => entry.id === row.dataset.id);
     if (!item) return;
-    if (event.target.closest(".row-action")) {
+    if (event.target.closest(".status")) {
       item.active = !item.active;
       save(); refresh();
       $("#journal-feedback").textContent = item.name + (item.active ? " показан в галерее." : " скрыт из галереи.");
@@ -126,7 +115,7 @@
     $("#dialog-zone").textContent = zoneNames[item.zone];
     $("#dialog-title").textContent = item.name;
     $("#dialog-description").textContent = item.description;
-    $("#dialog-depth").textContent = "Глубина: до " + item.depth + " м";
+    $("#dialog-depth").textContent = "Глубина наблюдения: " + item.depth + " м";
     if (!dialog.open) dialog.showModal();
   }
   function moveDialog(step) {
@@ -189,6 +178,32 @@
     message.textContent = "Находка «" + item.name + "» добавлена в галерею и журнал.";
     $("#journal-feedback").textContent = message.textContent;
   });
+  // Long anchor jumps use one eased timeline; user input can interrupt it.
+  let scrollAnimation = 0;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    if (!target) return;
+    event.preventDefault();
+    cancelAnimationFrame(scrollAnimation);
+    history.pushState(null, "", link.hash);
+    const start = window.scrollY, end = target.getBoundingClientRect().top + start;
+    if (reducedMotion.matches) { window.scrollTo(0, end); return; }
+    const distance = Math.abs(end - start);
+    const duration = Math.min(1900, Math.max(850, 850 + distance * .18));
+    const begin = performance.now();
+    const frame = (now) => {
+      const t = Math.min(1, (now - begin) / duration);
+      const eased = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      window.scrollTo(0, start + (end - start) * eased);
+      if (t < 1) scrollAnimation = requestAnimationFrame(frame);
+    };
+    scrollAnimation = requestAnimationFrame(frame);
+  });
+  ["wheel", "touchstart", "keydown"].forEach((type) =>
+    window.addEventListener(type, () => cancelAnimationFrame(scrollAnimation), {passive:true}));
   refresh();
 })();
 
