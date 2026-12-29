@@ -30,7 +30,7 @@ button:disabled{cursor:not-allowed;opacity:.5;transform:none}
 .hero__copy{position:relative;z-index:2;width:min(760px,68%);padding:115px 0 42px}
 .eyebrow{margin:0 0 14px;color:#64d9cf;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 h1,h2,h3,p{margin-top:0}
-h1{margin-bottom:20px;font-size:clamp(48px,5.2vw,74px);line-height:1.04;letter-spacing:-.05em}
+h1{margin-bottom:20px;font-size:clamp(48px,5.2vw,68px);line-height:1.04;letter-spacing:-.05em}
 h2{margin-bottom:10px;font-size:clamp(32px,3vw,44px);line-height:1.15;letter-spacing:-.04em}
 h3{font-size:22px;line-height:1.2}
 .hero__lead{max-width:620px;margin-bottom:32px;color:#c0dce4;font-size:18px}
@@ -77,13 +77,13 @@ h3{font-size:22px;line-height:1.2}
 .creature-card__delete{position:absolute;top:12px;right:12px;width:34px;height:34px;border:1px solid #ffffff77;border-radius:50%;background:#102b3cdd;color:white;font-size:22px;line-height:1}
 .creature-card__delete:hover{background:#a44852}
 .empty-state{padding:32px;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
-.depths-section{background:linear-gradient(180deg,var(--bg),#0b2f43 80%,var(--bg))}
+.depths-section{background:linear-gradient(180deg,var(--bg),#0b2f43 80%,var(--bg))}.theme-light .depths-section{background:linear-gradient(180deg,#eaf6f7,#cde9e9 80%,#eaf6f7)}
 .depths-layout{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
 .depths-layout>div>p:last-child{max-width:450px}
 .depth-list{margin:0;padding:0;list-style:none;border-left:1px solid #5ecdc677}
 .depth-list li{position:relative;display:grid;grid-template-columns:130px 1fr;gap:0 16px;padding:12px 0 24px 28px}
 .depth-list li:before{content:"";position:absolute;left:-6px;top:18px;width:11px;height:11px;border-radius:50%;background:#58d4c8;box-shadow:0 0 18px #58d4c8}
-.depth-list strong{color:#62dace}.depth-list span{font-weight:700}.depth-list small{grid-column:2;color:#a6c8d1}
+.depth-list strong{color:#62dace}.depth-list h3{margin:0;font-size:16px;font-weight:700}.depth-list small{grid-column:2;color:#a6c8d1}
 .table-scroll{overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
 table{width:100%;min-width:870px;border-collapse:collapse;text-align:left}
 th,td{padding:14px 18px;border-bottom:1px solid var(--line)}
